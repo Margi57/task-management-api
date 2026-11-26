@@ -21,10 +21,8 @@ class TaskService:
 
         if status_value:
             queryset = queryset.filter(status=status_value)
-
         if priority:
             queryset = queryset.filter(priority=priority)
-
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) |
@@ -35,7 +33,6 @@ class TaskService:
 
     @staticmethod
     def get_task(task_id):
-
         return get_object_or_404(
             Task,
             id=task_id
@@ -55,7 +52,6 @@ class TaskService:
             setattr(task, field, value)
 
         task.save()
-
         return task
 
     @staticmethod

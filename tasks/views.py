@@ -39,11 +39,9 @@ class TaskAPIView(APIView):
 
         serializer = TaskSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-
         task = TaskService.create_task(
             serializer.validated_data
         )
-
         return Response({'message': 'Task created successfully','data': TaskSerializer(task).data}, status=status.HTTP_201_CREATED)
 
    
@@ -56,20 +54,16 @@ class TaskAPIView(APIView):
             }, status=status.HTTP_400_BAD_REQUEST)
         
         task = TaskService.get_task(pk)
-
         serializer = TaskSerializer(
             task,
             data=request.data,
             partial=True
         )
-
         serializer.is_valid(raise_exception=True)
-
         updated_task = TaskService.update_task(
             task,
             serializer.validated_data
         )
-
         return Response({
             'message': 'Task updated successfully',
             'data': TaskSerializer(updated_task).data
@@ -82,7 +76,6 @@ class TaskAPIView(APIView):
 
         task = TaskService.get_task(pk)
         TaskService.delete_task(task)
-
         return Response({'message': 'Task deleted successfully'}, status=status.HTTP_200_OK)
 
 
